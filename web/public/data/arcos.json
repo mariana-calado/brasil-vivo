@@ -1,0 +1,19 @@
+{
+  "inicio": "2016-09-01",
+  "campos": [
+    "lon_vendedor",
+    "lat_vendedor",
+    "lon_cliente",
+    "lat_cliente",
+    "dia"
+  ],
+  "dia_max": 727.63,
+  "prazo": {
+    "arquivo": "arcos_prazo.bin",
+    "quantidade": 90822
+  },
+  "atraso": {
+    "arquivo": "arcos_atraso.bin",
+    "quantidade": 6502
+  }
+}

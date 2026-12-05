@@ -1,0 +1,75 @@
+:root {
+  --fundo: #04070e;
+  --painel: rgba(15, 23, 41, 0.58);
+  --borda: rgba(255, 255, 255, 0.09);
+  --texto: #e8eef8;
+  --suave: #8899b8;
+  --ciano: #39e1ff;
+  --violeta: #9b7bff;
+  --coral: #ff4d7a;
+  --ambar: #ffbd52;
+  --mono: 'JetBrains Mono', ui-monospace, monospace;
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+  color: var(--texto);
+  background: var(--fundo);
+}
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; overflow: hidden; }
+
+.tela {
+  position: relative;
+  height: 100%;
+  background:
+    radial-gradient(ellipse 60% 45% at 62% 45%, rgba(26, 60, 110, 0.55), transparent 70%),
+    radial-gradient(ellipse 30% 25% at 78% 30%, rgba(90, 50, 160, 0.25), transparent 70%),
+    var(--fundo);
+}
+
+.aviso { display: grid; place-items: center; height: 100%; font-family: var(--mono); color: var(--suave); background: var(--fundo); }
+
+.rotulo { font-family: var(--mono); font-size: 10px; letter-spacing: 0.14em; color: var(--suave); }
+
+.topo { position: absolute; top: 22px; left: 32px; right: 32px; display: flex; align-items: center; gap: 16px; pointer-events: none; }
+.marca { font-weight: 500; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+.marca em { font-style: normal; font-weight: 300; color: var(--suave); }
+.ponto { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 10px var(--coral); }
+.selo { font-family: var(--mono); font-size: 10px; letter-spacing: 0.1em; padding: 6px 12px; border-radius: 999px; background: var(--painel); border: 1px solid var(--borda); backdrop-filter: blur(20px); }
+
+.hud { position: absolute; top: 84px; left: 32px; width: 250px; pointer-events: none; }
+.hud .rotulo { color: var(--ciano); margin: 0 0 6px; }
+.hud h1 { font-weight: 500; font-size: 30px; margin: 0 0 8px; }
+.hud .sub { font-size: 13px; line-height: 1.5; color: var(--suave); margin: 0 0 18px; }
+.escala { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--ciano), var(--violeta) 45%, var(--coral)); width: 180px; }
+.escala-rotulos { display: flex; justify-content: space-between; width: 180px; margin-top: 6px; font-family: var(--mono); font-size: 10px; color: var(--suave); }
+
+.medidor { position: absolute; top: 84px; right: 32px; width: 220px; padding: 18px; display: grid; gap: 14px; border-radius: 18px;
+  background: var(--painel); border: 1px solid var(--borda); backdrop-filter: blur(24px); }
+.medidor div { display: grid; gap: 2px; }
+.medidor strong { font-weight: 300; font-size: 26px; }
+.medidor small { font-family: var(--mono); font-size: 10px; color: var(--coral); }
+.medidor .ok { color: var(--ciano); }
+.medidor .medio { color: var(--ambar); }
+.medidor .ruim { color: var(--coral); }
+.ajuda { margin: 0; font-family: var(--mono); font-size: 10px; line-height: 1.5; color: var(--suave); }
+
+.linha-do-tempo { position: absolute; left: 32px; right: 32px; bottom: 28px; height: 104px; display: grid; grid-template-columns: 46px 170px 1fr;
+  align-items: center; gap: 18px; padding: 0 22px; border-radius: 18px; background: var(--painel); border: 1px solid var(--borda); backdrop-filter: blur(28px); }
+.tocar { width: 46px; height: 46px; border-radius: 50%; border: 0; background: var(--ciano); color: #04070e; font-size: 13px; cursor: pointer; box-shadow: 0 0 18px rgba(57, 225, 255, 0.5); }
+.momento { display: grid; gap: 6px; justify-items: start; }
+.momento strong { font-family: var(--mono); font-weight: 400; font-size: 14px; text-transform: uppercase; letter-spacing: 0.04em; }
+.velocidade { font-family: var(--mono); font-size: 10px; color: var(--suave); background: transparent; border: 1px solid var(--borda); border-radius: 6px; padding: 3px 8px; cursor: pointer; }
+.ondas { position: relative; height: 72px; }
+.ondas svg { position: absolute; inset: 0 0 16px 0; width: 100%; height: 56px; }
+.barra { fill: rgba(232, 238, 248, 0.16); }
+.barra.passou { fill: rgba(57, 225, 255, 0.8); }
+.linha-atraso { fill: none; stroke: var(--coral); stroke-width: 1.3; vector-effect: non-scaling-stroke; }
+.cursor { stroke: var(--ambar); stroke-width: 2; vector-effect: non-scaling-stroke; }
+.ondas input { position: absolute; inset: 0 0 16px 0; width: 100%; height: 56px; opacity: 0; cursor: pointer; }
+.chaves { position: absolute; bottom: 0; right: 0; display: flex; gap: 16px; font-family: var(--mono); font-size: 9.5px; color: var(--suave); }
+.chaves i { display: inline-block; width: 10px; height: 8px; border-radius: 2px; margin-right: 6px; vertical-align: middle; }
+.chave-pedidos { background: var(--ciano); }
+.chave-atraso { background: var(--coral); height: 2px !important; }
+
+.dica { font-family: 'Space Grotesk', sans-serif !important; font-size: 12.5px !important; line-height: 1.5; padding: 10px 12px !important; border-radius: 10px;
+  background: rgba(10, 16, 30, 0.92) !important; border: 1px solid var(--borda); color: var(--texto) !important; }
