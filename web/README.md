@@ -1,8 +1,17 @@
 # web · Brasil vivo
 
-Front-end do painel em React + Vite + TypeScript, com a cena 3D em [deck.gl](https://deck.gl).
+Front-end do painel em React + Vite + TypeScript.
 
-Por enquanto é o **protótipo da cena 3D**: estados em relevo holográfico (altura = pedidos, cor = % de entregas fora do prazo), arcos dos 97 mil envios reais filtrados por tempo na GPU, linha do tempo com play e um medidor de FPS para validar o desempenho.
+## Telas
+
+- **Brasil vivo** (`/`): cena 3D em [deck.gl](https://deck.gl) com os estados em relevo (altura = pedidos, cor = % fora do prazo), os 97 mil envios reais como arcos animados no tempo e um medidor de FPS.
+- **Visão geral** (`/visao-geral`): KPIs, faturamento mensal, relógio de entregas, clientes por segmento (RFM), coorte, nota × atraso e achados. Todos os números saem de SQL rodado no navegador.
+
+## Dados no navegador
+
+O [DuckDB-WASM](https://duckdb.org/docs/api/wasm/overview) lê os Parquet de `public/data/parquet/` por HTTP, baixando só as colunas que cada consulta usa. Na primeira consulta, ele baixa a extensão `parquet` de `extensions.duckdb.org`.
+
+Os filtros (período, UF e categoria) ficam na URL, por exemplo `/visao-geral?de=2017-06&ate=2018-05&uf=BA`, para dar para compartilhar uma visão pelo link.
 
 ## Rodar
 
@@ -12,10 +21,4 @@ npm install
 npm run dev
 ```
 
-Os dados da cena ficam em `public/data/` e são gerados pelo pipeline:
-
-```bash
-python pipeline/src/dados_cena.py
-```
-
-O contorno dos estados (`public/data/br-estados.geojson`) vem do [Natural Earth](https://www.naturalearthdata.com), em domínio público.
+Os dados vêm do pipeline em Python (veja o README da raiz). O contorno dos estados (`public/data/br-estados.geojson`) vem do [Natural Earth](https://www.naturalearthdata.com), em domínio público.

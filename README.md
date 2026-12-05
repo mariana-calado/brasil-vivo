@@ -43,6 +43,10 @@ npm install
 npm run dev
 ```
 
+## Deploy
+
+O site é publicado no Netlify a partir deste repositório. O `netlify.toml` da raiz já define a pasta (`web`), o build (`npm run build`), a publicação (`dist`) e o redirecionamento das rotas. É só conectar o repositório no Netlify.
+
 ## Primeiros números
 
 | Indicador | Valor |
