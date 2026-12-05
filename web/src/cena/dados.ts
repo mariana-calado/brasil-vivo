@@ -71,18 +71,24 @@ export async function carregarDados(): Promise<Dados> {
   }
 }
 
-/** Quantos envios caem no intervalo [de, ate] — os dias estão ordenados, então é busca binária. */
-export function contarEnvios(buf: Float32Array, de: number, ate: number): number {
-  const n = buf.length / CAMPOS_POR_ENVIO
-  const primeiro = (limite: number) => {
-    let lo = 0
-    let hi = n
-    while (lo < hi) {
-      const meio = (lo + hi) >> 1
-      if (buf[meio * CAMPOS_POR_ENVIO + 4] < limite) lo = meio + 1
-      else hi = meio
-    }
-    return lo
+/** Índice do primeiro envio com dia >= limite. Os dias estão ordenados, então é busca binária. */
+export function primeiroEnvio(buf: Float32Array, limite: number): number {
+  let lo = 0
+  let hi = buf.length / CAMPOS_POR_ENVIO
+  while (lo < hi) {
+    const meio = (lo + hi) >> 1
+    if (buf[meio * CAMPOS_POR_ENVIO + 4] < limite) lo = meio + 1
+    else hi = meio
   }
-  return primeiro(ate) - primeiro(de)
+  return lo
+}
+
+/** Quantos envios caem no intervalo [de, ate). */
+export function contarEnvios(buf: Float32Array, de: number, ate: number): number {
+  return primeiroEnvio(buf, ate) - primeiroEnvio(buf, de)
+}
+
+/** Só os envios do intervalo [de, ate), sem copiar o buffer (subarray aponta para a mesma memória). */
+export function enviosNoIntervalo(buf: Float32Array, de: number, ate: number): Float32Array {
+  return buf.subarray(primeiroEnvio(buf, de) * CAMPOS_POR_ENVIO, primeiroEnvio(buf, ate) * CAMPOS_POR_ENVIO)
 }

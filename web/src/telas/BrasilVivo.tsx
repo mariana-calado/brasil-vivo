@@ -5,7 +5,13 @@ import { carregarDados, contarEnvios, type Dados, type FeatureUF } from '../cena
 import { camadasDeArcos, camadasFixas } from '../cena/cena'
 import { LinhaDoTempo } from '../cena/LinhaDoTempo'
 
-const VISAO_INICIAL = { longitude: -50.5, latitude: -18.5, zoom: 3.95, pitch: 54, bearing: -8, maxPitch: 75 }
+// O zoom acompanha o tamanho da janela: o Brasil ocupa a mesma fração da tela em qualquer monitor.
+function visaoInicial() {
+  const escala = Math.min(window.innerWidth / 1440, window.innerHeight / 900)
+  return { longitude: -50.5, latitude: -18.5, zoom: 3.95 + Math.log2(Math.max(0.35, escala)), pitch: 54, bearing: -8, maxPitch: 75 }
+}
+// Em telas de alta densidade, renderizar em até 1,25× a resolução mantém o traço fino sem pesar na GPU.
+const PIXELS = Math.min(window.devicePixelRatio || 1, 1.25)
 const JANELA_DIAS = 10
 const VELOCIDADES = [6, 12, 30] // dias por segundo
 
@@ -39,6 +45,7 @@ export default function BrasilVivo() {
   const [vel, setVel] = useState(1)
   const [fps, setFps] = useState(0)
   const quadros = useRef({ n: 0, desde: performance.now() })
+  const [visao] = useState(visaoInicial)
 
   useEffect(() => {
     carregarDados().then(setDados).catch((e: Error) => setErro(e.message))
@@ -78,7 +85,8 @@ export default function BrasilVivo() {
   return (
     <div className="tela">
       <DeckGL
-        initialViewState={VISAO_INICIAL}
+        initialViewState={visao}
+        useDevicePixels={PIXELS}
         controller={{ dragRotate: true, touchRotate: true }}
         layers={[...fixas, ...arcos]}
         getTooltip={(info) => dicaDoEstado(dados, info)}

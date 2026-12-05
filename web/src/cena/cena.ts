@@ -1,7 +1,7 @@
 import { ArcLayer, GeoJsonLayer, LineLayer, PathLayer } from '@deck.gl/layers'
 import { DataFilterExtension } from '@deck.gl/extensions'
 import type { Layer } from '@deck.gl/core'
-import { CAMPOS_POR_ENVIO, type Dados, type Estado, type FeatureUF } from './dados'
+import { CAMPOS_POR_ENVIO, enviosNoIntervalo, type Dados, type Estado, type FeatureUF } from './dados'
 
 type RGB = [number, number, number]
 type RGBA = [number, number, number, number]
@@ -137,9 +137,14 @@ function atributosBinarios(buf: Float32Array) {
 
 const filtro = new DataFilterExtension({ filterSize: 1 })
 
-/** Arcos dos envios feitos nos últimos `janela` dias até o dia `t`. Os mais antigos vão apagando. */
+/**
+ * Arcos dos envios feitos nos últimos `janela` dias até o dia `t`. Os mais antigos vão apagando.
+ * Só o trecho visível vai para a GPU (cerca de mil arcos em vez de 97 mil), o que mantém o FPS alto.
+ */
 export function camadasDeArcos(dados: Dados, t: number, janela: number): Layer[] {
   const faixa: [number, number] = [t - janela, t]
+  const prazo = enviosNoIntervalo(dados.arcos.prazo, t - janela, t)
+  const atraso = enviosNoIntervalo(dados.arcos.atraso, t - janela, t)
   const suave: [number, number] = [t - janela * 0.35, t]
   const comum = {
     extensions: [filtro],
@@ -147,12 +152,13 @@ export function camadasDeArcos(dados: Dados, t: number, janela: number): Layer[]
     filterSoftRange: suave,
     filterTransformColor: true,
     widthUnits: 'pixels' as const,
+    numSegments: 32,
     parameters: ADITIVO,
   }
   return [
     new ArcLayer({
       id: 'arcos-prazo',
-      data: atributosBinarios(dados.arcos.prazo) as never,
+      data: atributosBinarios(prazo) as never,
       getSourceColor: [57, 225, 255, 40],
       getTargetColor: [120, 240, 255, 200],
       getWidth: 1.1,
@@ -161,7 +167,7 @@ export function camadasDeArcos(dados: Dados, t: number, janela: number): Layer[]
     }),
     new ArcLayer({
       id: 'arcos-atraso',
-      data: atributosBinarios(dados.arcos.atraso) as never,
+      data: atributosBinarios(atraso) as never,
       getSourceColor: [255, 77, 122, 60],
       getTargetColor: [255, 110, 150, 255],
       getWidth: 1.8,
