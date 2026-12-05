@@ -1,0 +1,326 @@
+{
+  "kpis": {
+    "pedidos_todos": 99441,
+    "pedidos_validos": 96470,
+    "faturamento": 15418394.83,
+    "ticket_medio": 159.8258,
+    "nota_media": 4.1559,
+    "pct_atraso": 6.7731,
+    "prazo_medio_dias": 12.5582,
+    "primeira_compra": "04/09/2016",
+    "ultima_compra": "17/10/2018"
+  },
+  "por_uf": [
+    {
+      "customer_state": "AL",
+      "pedidos": 397,
+      "pct_atraso": 21.4106,
+      "prazo_medio": 24.5439,
+      "nota_media": 3.8477,
+      "frete_medio": 38.5813,
+      "share_pedidos": 0.4115
+    },
+    {
+      "customer_state": "MA",
+      "pedidos": 717,
+      "pct_atraso": 17.4338,
+      "prazo_medio": 21.573,
+      "nota_media": 3.8329,
+      "frete_medio": 42.9486,
+      "share_pedidos": 0.7432
+    },
+    {
+      "customer_state": "SE",
+      "pedidos": 335,
+      "pct_atraso": 15.2239,
+      "prazo_medio": 21.5198,
+      "nota_media": 3.9072,
+      "frete_medio": 40.9401,
+      "share_pedidos": 0.3473
+    },
+    {
+      "customer_state": "PI",
+      "pedidos": 476,
+      "pct_atraso": 13.8655,
+      "prazo_medio": 19.4571,
+      "nota_media": 3.9936,
+      "frete_medio": 42.9773,
+      "share_pedidos": 0.4934
+    },
+    {
+      "customer_state": "CE",
+      "pedidos": 1279,
+      "pct_atraso": 13.7608,
+      "prazo_medio": 21.2666,
+      "nota_media": 3.9442,
+      "frete_medio": 36.4968,
+      "share_pedidos": 1.3258
+    },
+    {
+      "customer_state": "RR",
+      "pedidos": 41,
+      "pct_atraso": 12.1951,
+      "prazo_medio": 29.3875,
+      "nota_media": 3.9024,
+      "frete_medio": 48.3427,
+      "share_pedidos": 0.0425
+    },
+    {
+      "customer_state": "BA",
+      "pedidos": 3256,
+      "pct_atraso": 12.1622,
+      "prazo_medio": 19.3355,
+      "nota_media": 3.9306,
+      "frete_medio": 29.9612,
+      "share_pedidos": 3.3751
+    },
+    {
+      "customer_state": "RJ",
+      "pedidos": 12350,
+      "pct_atraso": 12.1053,
+      "prazo_medio": 15.3094,
+      "nota_media": 3.9654,
+      "frete_medio": 23.9474,
+      "share_pedidos": 12.8019
+    },
+    {
+      "customer_state": "PA",
+      "pedidos": 946,
+      "pct_atraso": 11.2051,
+      "prazo_medio": 23.7729,
+      "nota_media": 3.9143,
+      "frete_medio": 39.6966,
+      "share_pedidos": 0.9806
+    },
+    {
+      "customer_state": "ES",
+      "pedidos": 1995,
+      "pct_atraso": 10.7268,
+      "prazo_medio": 15.7893,
+      "nota_media": 4.0787,
+      "frete_medio": 24.5687,
+      "share_pedidos": 2.068
+    },
+    {
+      "customer_state": "PB",
+      "pedidos": 517,
+      "pct_atraso": 10.4449,
+      "prazo_medio": 20.4268,
+      "nota_media": 4.0762,
+      "frete_medio": 48.8428,
+      "share_pedidos": 0.5359
+    },
+    {
+      "customer_state": "TO",
+      "pedidos": 274,
+      "pct_atraso": 9.854,
+      "prazo_medio": 17.6581,
+      "nota_media": 4.1538,
+      "frete_medio": 42.3535,
+      "share_pedidos": 0.284
+    },
+    {
+      "customer_state": "MS",
+      "pedidos": 701,
+      "pct_atraso": 9.7004,
+      "prazo_medio": 15.6183,
+      "nota_media": 4.1617,
+      "frete_medio": 27.0151,
+      "share_pedidos": 0.7267
+    },
+    {
+      "customer_state": "PE",
+      "pedidos": 1593,
+      "pct_atraso": 9.6045,
+      "prazo_medio": 18.4483,
+      "nota_media": 4.083,
+      "frete_medio": 35.8334,
+      "share_pedidos": 1.6513
+    },
+    {
+      "customer_state": "RN",
+      "pedidos": 474,
+      "pct_atraso": 9.2827,
+      "prazo_medio": 19.2782,
+      "nota_media": 4.1507,
+      "frete_medio": 39.2597,
+      "share_pedidos": 0.4913
+    },
+    {
+      "customer_state": "SC",
+      "pedidos": 3546,
+      "pct_atraso": 8.2064,
+      "prazo_medio": 14.9548,
+      "nota_media": 4.1336,
+      "frete_medio": 24.8493,
+      "share_pedidos": 3.6758
+    },
+    {
+      "customer_state": "GO",
+      "pedidos": 1957,
+      "pct_atraso": 6.5406,
+      "prazo_medio": 15.6063,
+      "nota_media": 4.1059,
+      "frete_medio": 26.2522,
+      "share_pedidos": 2.0286
+    },
+    {
+      "customer_state": "RS",
+      "pedidos": 5344,
+      "pct_atraso": 6.0816,
+      "prazo_medio": 15.3003,
+      "nota_media": 4.1848,
+      "frete_medio": 24.8054,
+      "share_pedidos": 5.5395
+    },
+    {
+      "customer_state": "MT",
+      "pedidos": 886,
+      "pct_atraso": 5.9819,
+      "prazo_medio": 18.0558,
+      "nota_media": 4.1456,
+      "frete_medio": 32.7684,
+      "share_pedidos": 0.9184
+    },
+    {
+      "customer_state": "DF",
+      "pedidos": 2080,
+      "pct_atraso": 5.6731,
+      "prazo_medio": 12.9676,
+      "nota_media": 4.1314,
+      "frete_medio": 23.8581,
+      "share_pedidos": 2.1561
+    },
+    {
+      "customer_state": "MG",
+      "pedidos": 11354,
+      "pct_atraso": 4.5711,
+      "prazo_medio": 12.0087,
+      "nota_media": 4.1923,
+      "frete_medio": 23.464,
+      "share_pedidos": 11.7695
+    },
+    {
+      "customer_state": "SP",
+      "pedidos": 40494,
+      "pct_atraso": 4.4945,
+      "prazo_medio": 8.7614,
+      "nota_media": 4.2458,
+      "frete_medio": 17.3348,
+      "share_pedidos": 41.9757
+    },
+    {
+      "customer_state": "PR",
+      "pedidos": 4923,
+      "pct_atraso": 4.0423,
+      "prazo_medio": 11.9916,
+      "nota_media": 4.2398,
+      "frete_medio": 23.4908,
+      "share_pedidos": 5.1031
+    },
+    {
+      "customer_state": "AC",
+      "pedidos": 80,
+      "pct_atraso": 3.75,
+      "prazo_medio": 21.0357,
+      "nota_media": 4.0875,
+      "frete_medio": 45.5545,
+      "share_pedidos": 0.0829
+    },
+    {
+      "customer_state": "AP",
+      "pedidos": 67,
+      "pct_atraso": 2.9851,
+      "prazo_medio": 27.1851,
+      "nota_media": 4.2424,
+      "frete_medio": 41.2985,
+      "share_pedidos": 0.0695
+    },
+    {
+      "customer_state": "RO",
+      "pedidos": 243,
+      "pct_atraso": 2.8807,
+      "prazo_medio": 19.372,
+      "nota_media": 4.1653,
+      "frete_medio": 46.4331,
+      "share_pedidos": 0.2519
+    },
+    {
+      "customer_state": "AM",
+      "pedidos": 145,
+      "pct_atraso": 2.7586,
+      "prazo_medio": 26.426,
+      "nota_media": 4.2431,
+      "frete_medio": 37.4457,
+      "share_pedidos": 0.1503
+    }
+  ],
+  "faturamento_mensal": {
+    "2016-09": 143.46,
+    "2016-10": 46490.66,
+    "2016-11": 0.0,
+    "2016-12": 19.62,
+    "2017-01": 127482.37,
+    "2017-02": 271239.32,
+    "2017-03": 414330.95,
+    "2017-04": 390812.4,
+    "2017-05": 566657.4,
+    "2017-06": 490050.37,
+    "2017-07": 566299.08,
+    "2017-08": 645832.36,
+    "2017-09": 701077.49,
+    "2017-10": 751117.01,
+    "2017-11": 1153229.37,
+    "2017-12": 843078.29,
+    "2018-01": 1077887.46,
+    "2018-02": 966168.41,
+    "2018-03": 1120598.24,
+    "2018-04": 1132878.93,
+    "2018-05": 1128774.52,
+    "2018-06": 1011448.96,
+    "2018-07": 1027286.52,
+    "2018-08": 985491.64
+  },
+  "maior_mes": "2017-11",
+  "pct_clientes_uma_compra": 97.0,
+  "nota_atrasado_vs_prazo": {
+    "no prazo": 4.29,
+    "atrasado": 2.27
+  },
+  "categorias_mais_atraso_nordeste": [
+    {
+      "categoria": "beleza_saude",
+      "pedidos": 1054,
+      "pct_atraso": 15.8
+    },
+    {
+      "categoria": "automotivo",
+      "pedidos": 417,
+      "pct_atraso": 15.4
+    },
+    {
+      "categoria": "moveis_escritorio",
+      "pedidos": 142,
+      "pct_atraso": 15.3
+    },
+    {
+      "categoria": "ferramentas_jardim",
+      "pedidos": 338,
+      "pct_atraso": 15.2
+    },
+    {
+      "categoria": "moveis_decoracao",
+      "pedidos": 486,
+      "pct_atraso": 15.0
+    }
+  ],
+  "destino_envios_sp_pct": {
+    "São Paulo": 44.93,
+    "Sudeste": 24.95,
+    "Sul": 13.23,
+    "Nordeste": 9.26,
+    "Centro-Oeste": 5.75,
+    "Norte": 1.88
+  },
+  "avaliacoes_negativas_com_comentario": 10890
+}
