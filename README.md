@@ -27,10 +27,17 @@ pip install -r pipeline/requirements.txt
 jupyter lab pipeline/notebooks/01_exploracao.ipynb
 ```
 
+## Como rodar o pipeline
+
+```bash
+python pipeline/src/modelo.py       # modelo estrela em Parquet (web/public/data/parquet)
+python pipeline/src/dados_cena.py   # dados da cena 3D
+python -m pytest pipeline/tests     # testes de dados
+```
+
 ## Como rodar o protótipo da cena 3D
 
 ```bash
-python pipeline/src/dados_cena.py   # gera web/public/data a partir dos CSVs
 cd web
 npm install
 npm run dev
@@ -46,3 +53,4 @@ npm run dev
 | Nota média | 4,16 |
 | Entregas fora do prazo | 6,8% |
 | Clientes que compraram uma vez só | 97% |
+| Clientes que voltam no mês seguinte | menos de 1% |

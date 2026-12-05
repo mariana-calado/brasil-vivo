@@ -36,6 +36,44 @@ docs/              números reais (numeros_reais.json) e anotações
 
 Comparando por dia, o atraso do país é 6,8%. Comparando pelo horário exato, sobe para 8,1%. A definição por dia é a adotada; se mudar, atualize esta tabela, o notebook 01 e o README.
 
+## Modelo de dados
+
+Gerado por `pipeline/src/modelo.py` em `web/public/data/parquet/`. As chaves `_sk` são inteiros no lugar dos ids da Olist.
+
+| Tabela | Grão | Observação |
+| --- | --- | --- |
+| fato_pedidos | 1 linha por pedido (todos os status) | use `WHERE valido` para as métricas; `atrasado` e `dias_atraso` só existem em pedido válido |
+| fato_itens | 1 linha por item do pedido | preço e frete por item |
+| fato_pagamentos | 1 linha por pagamento | tipo em português, parcelas e valor |
+| dim_clientes | 1 linha por `customer_unique_id` | endereço do pedido mais recente, coordenadas, RFM e segmento |
+| dim_vendedores | 1 linha por vendedor | cidade, UF, região e coordenadas |
+| dim_produtos | 1 linha por produto | `categoria_rotulo` é o nome legível, com acentos |
+| coorte | safra × mês | retenção mensal por safra de primeira compra |
+
+As avaliações com comentário ficam em `data/processed/avaliacoes.parquet` e não vão para o navegador.
+
+## Segmentos de clientes (RFM)
+
+Calculados só com pedidos válidos. A data de referência é o dia seguinte à última compra da base. R (recência) e M (valor) vão de 1 a 5 por quintis, com 5 como o melhor. F é o número de pedidos.
+
+| Segmento | Regra |
+| --- | --- |
+| Campeões | 2 ou mais pedidos e R ≥ 4 |
+| Leais | 2 ou mais pedidos e R ≤ 3 |
+| Novos | 1 pedido e R = 5 |
+| Promissores | 1 pedido, R entre 3 e 4 e M ≥ 4 |
+| Em risco | 1 pedido, R ≤ 2 e M ≥ 4 |
+| Hibernando | 1 pedido, R ≤ 2 e M ≤ 3 |
+| Ocasionais | o restante |
+
+## Coorte
+
+Safra é o mês da primeira compra válida do cliente; `mes` conta os meses desde a safra; `pct` é a fatia da safra que comprou naquele mês. Ao exibir, use só safras com 100 clientes ou mais: as primeiras safras têm 1 ou 2 clientes e distorcem as médias.
+
+## Testes
+
+`python -m pytest pipeline/tests` confere os totais do glossário, as chaves, a integridade entre fatos e dimensões, as coordenadas e a coorte. Rode depois de qualquer mudança no pipeline.
+
 ## Convenções
 
 - Textos da interface em português do Brasil; valores em R$ com vírgula decimal.
