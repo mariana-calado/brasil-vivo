@@ -26,7 +26,11 @@ async function iniciar() {
 }
 
 export function banco() {
-  conexao ??= iniciar()
+  // Se a carga falhar (rede instável, por exemplo), a próxima consulta tenta de novo.
+  conexao ??= iniciar().catch((e: unknown) => {
+    conexao = null
+    throw e
+  })
   return conexao
 }
 

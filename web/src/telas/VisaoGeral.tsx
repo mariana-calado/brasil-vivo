@@ -143,6 +143,13 @@ export default function VisaoGeral() {
         ))}
       </section>
 
+      {kpi.carregando && !k && (
+        <div className="ligando" role="status">
+          <span className="barra-ligando" />
+          Ligando o banco de dados no seu navegador. Na primeira visita isso leva alguns segundos.
+        </div>
+      )}
+      {kpi.erro && <p className="aviso-filtro">Não foi possível carregar os dados: {kpi.erro}</p>}
       {vazio && <p className="aviso-filtro">Nenhum pedido entregue com esses filtros.</p>}
 
       <div className="grade-cartoes">
