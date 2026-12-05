@@ -27,6 +27,15 @@ pip install -r pipeline/requirements.txt
 jupyter lab pipeline/notebooks/01_exploracao.ipynb
 ```
 
+## Como rodar o protótipo da cena 3D
+
+```bash
+python pipeline/src/dados_cena.py   # gera web/public/data a partir dos CSVs
+cd web
+npm install
+npm run dev
+```
+
 ## Primeiros números
 
 | Indicador | Valor |
